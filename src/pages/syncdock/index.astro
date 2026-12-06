@@ -14,7 +14,7 @@ const faq = [
   { q: "Which Odoo versions?", a: "Odoo 20, Community and Enterprise. Versions 17 to 19 on request." },
   { q: "Can I connect more than one store?", a: "Yes. Every store is a separate sales channel in Odoo with its own pricelist, fiscal position and sales team. Products are matched by SKU, so one Odoo product serves all your stores." },
   { q: "Will it change anything in my Shopify store?", a: "Not while Test mode is on, which is the default. In test mode SyncDock only reads. Switch it off when you are happy with the imported orders." },
-  { q: "Why do I create the Shopify app myself?", a: "Shopify issues API access to apps that belong to the store owner's organization. Creating the app in your own Dev Dashboard takes about five minutes and keeps the keys in your hands; nobody else, including us, can read your store." },
+  { q: "Where is the access to my store kept?", a: "In your own Odoo. Our server passes the access token from Shopify to your Odoo once, over a direct server-to-server call, and does not keep it. You can remove SyncDock from your store at any time in Shopify, which revokes the access." },
   { q: "Something doesn't work. Who helps?", a: `Write to ${site.email} with the message SyncDock shows in its log. We answer within one working day, Central European Time.` },
 ];
 ---
@@ -31,7 +31,7 @@ const faq = [
         <p class="kicker" style="margin:0">Shopify · Odoo connector</p>
       </div>
       <h1>SyncDock keeps Shopify and Odoo in step</h1>
-      <p class="lead">Every Shopify order becomes an Odoo sales order with the delivery address from the order itself. Products are matched by SKU across all your stores. Set up in three steps, about fifteen minutes.</p>
+      <p class="lead">Every Shopify order becomes an Odoo sales order with the delivery address from the order itself. Products are matched by SKU across all your stores. Connect with one click, no API keys.</p>
       <div class="hero-actions">
         <a class="btn" href={odooAppsUrl}>Get SyncDock on Odoo Apps</a>
         <a class="btn btn-ghost" href="#setup">Setup guide</a>
@@ -55,8 +55,8 @@ const faq = [
     <div class="wrap section">
       <div class="section-head">
         <p class="kicker">Setup</p>
-        <h2>Three steps from Shopify to Odoo</h2>
-        <p class="section-lead">You already installed SyncDock on your store? Skip to step 3.</p>
+        <h2>Two steps from Shopify to Odoo</h2>
+        <p class="section-lead">About ten minutes, no API keys.</p>
       </div>
 
       <h3>1. Install the module in Odoo</h3>
@@ -65,24 +65,24 @@ const faq = [
         <li><b>Install it</b><span>Copy both folders (<code>ba_channel</code> and <code>ba_channel_shopify</code>) to your addons path, update the apps list and install “SyncDock - Shopify Connector”. On Odoo.sh, add them to your repository.</span></li>
       </ol>
 
-      <h3 style="margin-top:2.5rem">2. Create the SyncDock app for your store</h3>
+      <h3 style="margin-top:2.5rem">2. Connect your store</h3>
       <ol class="steps">
-        <li><b>Open the Shopify Dev Dashboard</b><span>Go to <a href={devDashboardUrl}>dev.shopify.com</a> with the store owner's account and click <i>Create app</i>. Name it <code>SyncDock</code>.</span></li>
-        <li><b>Set the URLs</b><span>App URL: <code>{site.url}/syncdock</code>. Allowed redirection URL: <code>{site.url}/syncdock/callback</code>. Turn <i>Embed app in Shopify admin</i> off.</span></li>
-        <li><b>Add the access scopes</b><span>Paste this line into the scopes field:<br /><code style="word-break:break-all">{scopes}</code></span></li>
-        <li><b>Request protected customer data</b><span>Under <i>API access</i>, request access to <i>Name, Email, Phone, Address</i>. Reason: “Orders are imported into our own Odoo ERP for fulfillment, invoicing and shipping.”</span></li>
-        <li><b>Release and install</b><span>Release version <code>1.0.0</code>, then install the app on your store and approve the permissions.</span></li>
-        <li><b>Copy the credentials</b><span>In the app's <i>Settings</i>, copy the <i>Client ID</i> and the <i>Secret</i>. Keep them private.</span></li>
-      </ol>
-
-      <h3 style="margin-top:2.5rem">3. Connect the store in Odoo</h3>
-      <ol class="steps">
-        <li><b>Add a sales channel</b><span>Odoo: <i>Sales → Configuration → Sales channels → Channels → New</i>. Channel: Shopify. Store domain: <code>your-store.myshopify.com</code> (not your custom domain).</span></li>
-        <li><b>Paste the credentials</b><span>Authentication: <i>Dev Dashboard app</i>. Paste the Client ID and the Secret. SyncDock renews its access token every 24 hours by itself.</span></li>
+        <li><b>Add a sales channel</b><span>Odoo: <i>Sales → Configuration → Sales channels → Channels → New</i>. Channel: Shopify. Store domain: <code>your-store.myshopify.com</code> (not your custom domain). Authentication: <i>Connect with Shopify</i>. Save.</span></li>
+        <li><b>Click Connect with Shopify</b><span>Shopify asks you to approve SyncDock for your store. Approve, and you land back in Odoo, connected. No keys to copy.</span></li>
         <li><b>Choose the pricelist</b><span>On the <i>Orders</i> tab pick a pricelist in your store's currency, and a fiscal position if you sell without VAT (for example, exports).</span></li>
         <li><b>Test and import</b><span>Click <i>Test connection</i>, then <i>Import orders</i>. Orders from the last 7 days come in first. Check them, then tick <i>Import automatically</i> and, when you are ready, switch <i>Test mode</i> off.</span></li>
       </ol>
-      <p class="note">Already have an older custom app created in the Shopify admin before 2026? It keeps working: choose Authentication <i>Access token</i> and paste its Admin API token instead.</p>
+      <p class="note">Shopify sees “this store is not set up yet”? Write to <a href={`mailto:${site.email}`}>{site.email}</a> with your myshopify.com address. We enable your store, usually the same working day.</p>
+
+      <details style="margin-top:2rem">
+        <summary><b>Advanced: use your own Shopify app instead</b></summary>
+        <ol class="steps" style="margin-top:1rem">
+          <li><b>Create an app</b><span>At <a href={devDashboardUrl}>dev.shopify.com</a> with the store owner's account. App URL <code>{site.url}/syncdock</code>, embedding off.</span></li>
+          <li><b>Scopes</b><span><code style="word-break:break-all">{scopes}</code></span></li>
+          <li><b>Protected customer data</b><span>Request <i>Name, Email, Phone, Address</i>. Release, install on your store.</span></li>
+          <li><b>In Odoo</b><span>Authentication <i>Own Dev Dashboard app</i>, paste the Client ID and Secret. An older admin-created app works too: choose <i>Access token</i>.</span></li>
+        </ol>
+      </details>
     </div>
   </section>
 
