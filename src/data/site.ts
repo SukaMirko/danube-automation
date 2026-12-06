@@ -8,6 +8,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/sukamirko",
   person: "Mirko Šuka",
   city: "Novi Sad, Serbia",
+  legalName: "EverlastingCraftStudios LLC",
+  legalCountry: "USA",
 };
 
 export const nav = [
@@ -29,6 +31,7 @@ export const orgJsonLd = {
   telephone: site.phone,
   description:
     "Odoo Community implementation, integrations, custom module development and AI agents for small and mid-sized companies.",
+  legalName: site.legalName,
   address: { "@type": "PostalAddress", addressLocality: "Novi Sad", addressCountry: "RS" },
   areaServed: ["Europe", "United States", "United Kingdom"],
   knowsAbout: ["Odoo", "Odoo Community", "ERP implementation", "Odoo module development", "AI agents", "System integration"],
