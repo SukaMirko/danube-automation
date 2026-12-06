@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+
+<Base title="SyncDock Privacy Policy" description="What data the SyncDock Shopify app reads, where it goes and how long anything is kept.">
+  <section class="wrap section prose">
+    <h1>SyncDock privacy policy</h1>
+    <p>SyncDock connects a Shopify store to the merchant's own Odoo. It is made by Danube Automation, a brand of Biznis Automatika, {site.city}. Questions: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>What SyncDock reads</h2>
+    <p>With the permissions the merchant approves at install, SyncDock reads orders (with the customer's name, email, phone and shipping and billing address), products and variants, inventory levels and locations, and fulfillment orders. Where the merchant uses stock or shipping sync, it writes inventory levels and fulfillment updates back to Shopify.</p>
+
+    <h2>Where the data goes</h2>
+    <p>Order, customer and product data travel directly from Shopify to the Odoo database that the merchant connected. That database belongs to the merchant, who decides how long data stays there and who can see it. For that data the merchant is the controller; SyncDock only carries it.</p>
+    <p>Our server at danubeautomation.com takes part only in connecting: it receives the access token from Shopify and hands it to the merchant's Odoo once, against a one-time code. The token is held in memory for at most 60 minutes and is never written to disk. When Odoo renews access every hour, the request passes through our server, because renewal needs the app's secret; nothing from that request is stored. Our server does not receive orders or customer records.</p>
+    <p>Our hosting provider (Railway, EU region) keeps standard server logs: time, IP address, requested address and the store's myshopify.com domain. We keep them for up to 30 days for security and support.</p>
+
+    <h2>Requests from customers and stores</h2>
+    <p>SyncDock subscribes to Shopify's privacy webhooks. Because our server holds no customer data, there is nothing for us to export or delete; a customer's data in the merchant's Odoo is handled by the merchant. When a store uninstalls SyncDock, Shopify revokes the access token and Odoo can no longer read the store.</p>
+
+    <h2>Sharing</h2>
+    <p>We do not sell data, use it for advertising or share it with anyone except as needed to run the service (Shopify and our hosting provider), or where the law requires it.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask what we hold about you, and ask us to correct or delete it, at <a href={`mailto:${site.email}`}>{site.email}</a>. Under the GDPR and Serbia's Law on Personal Data Protection you can complain to your data protection authority. If you are a customer of a store that uses SyncDock, contact that store first, since it holds your order data.</p>
+    <p class="muted">Last updated: December 2026</p>
+  </section>
+</Base>

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { appFor, normShop, shopifyToken } from "../../../lib/syncdock";
+import { appFor, currentPlan, normShop, shopifyToken } from "../../../lib/syncdock";
 
 export const prerender = false;
 
@@ -27,7 +27,8 @@ export const POST: APIRoute = async ({ request }) => {
       grant_type: "refresh_token",
       refresh_token: refresh,
     });
-    return json(tokens);
+    const plan = await currentPlan(shop, tokens.access_token);
+    return json({ ...tokens, plan });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("SyncDock refresh failed for", shop, message);

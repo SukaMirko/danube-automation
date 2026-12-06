@@ -17,6 +17,7 @@ export type Tokens = {
   expires_in?: number;
   refresh_token?: string;
   refresh_token_expires_in?: number;
+  plan?: string;
 };
 type Claim = { shop: string; nonce: string; tokens: Tokens; created: number };
 
@@ -132,4 +133,147 @@ export function htmlPage(title: string, body: string, status = 200) {
 <style>body{margin:0;color:#374151;font:1.1rem/1.55 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:3rem 1.2rem}h1{color:#111827;font-size:2rem;letter-spacing:-.02em}a{color:#714B67}</style>
 <main><img src="/syncdock-icon.png" alt="" width="56" height="56" style="border-radius:12px"><h1>${esc(title)}</h1>${body}</main></html>`;
   return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
+// ---------------------------------------------------------------------------
+// Public (App Store) flow: the merchant installs SyncDock in Shopify, opens it in the admin,
+// the page exchanges its App Bridge ID token for an offline token and shows a one-time
+// connection code that the merchant types into Odoo.
+// ---------------------------------------------------------------------------
+
+// Every app this server knows: the public app plus the per-store custom apps.
+export function allApps(): App[] {
+  const apps: App[] = [];
+  try {
+    for (const a of Object.values(JSON.parse(process.env.SYNCDOCK_APPS || "{}") as Record<string, App>)) {
+      if (a?.id && a?.secret) apps.push({ id: a.id.trim(), secret: a.secret.trim() });
+    }
+  } catch {
+    /* reported in appFor */
+  }
+  const id = process.env.SYNCDOCK_CLIENT_ID?.trim();
+  const secret = process.env.SYNCDOCK_CLIENT_SECRET?.trim();
+  if (id && secret) apps.push({ id, secret });
+  return apps;
+}
+
+export const appById = (id: string) => allApps().find((a) => a.id === id) || null;
+
+// The app whose secret signed this admin launch URL (?shop&host&timestamp&hmac...).
+export function appForLaunch(params: URLSearchParams): App | null {
+  return allApps().find((a) => verifyHmac(params, a.secret)) || null;
+}
+
+export function isCustomApp(shop: string, app: App): boolean {
+  try {
+    const map = JSON.parse(process.env.SYNCDOCK_APPS || "{}") as Record<string, App>;
+    return map[shop]?.id?.trim() === app.id;
+  } catch {
+    return false;
+  }
+}
+
+const b64url = (s: string) => Buffer.from(s, "base64url");
+
+// App Bridge ID token (session token): HS256 JWT signed with the app secret.
+export function verifyIdToken(jwt: string): { app: App; shop: string } | null {
+  const parts = (jwt || "").split(".");
+  if (parts.length !== 3) return null;
+  let header: { alg?: string }, claims: { aud?: string; dest?: string; iss?: string; exp?: number; nbf?: number };
+  try {
+    header = JSON.parse(b64url(parts[0]).toString("utf8"));
+    claims = JSON.parse(b64url(parts[1]).toString("utf8"));
+  } catch {
+    return null;
+  }
+  if (header.alg !== "HS256" || !claims.aud) return null;
+  const app = appById(claims.aud);
+  if (!app) return null;
+  const sig = createHmac("sha256", app.secret).update(`${parts[0]}.${parts[1]}`).digest();
+  const given = b64url(parts[2]);
+  if (sig.length !== given.length || !timingSafeEqual(sig, given)) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (!claims.exp || claims.exp < now - 5 || (claims.nbf && claims.nbf > now + 5)) return null;
+  const shop = normShop(claims.dest || "");
+  if (!shop || normShop(claims.iss || "") !== shop) return null;
+  return { app, shop };
+}
+
+// Connection codes: 12 characters without look-alikes (I, L, O, U, 0, 1), shown as XXXX-XXXX-XXXX.
+const CODE_TTL_MS = 60 * 60 * 1000;
+const ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
+type CodeItem = { shop: string; tokens: Tokens; plan: string; created: number };
+const codes = new Map<string, CodeItem>();
+
+export const normCode = (raw: string) => (raw || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+
+export function putCode(shop: string, tokens: Tokens, plan: string): string {
+  const now = Date.now();
+  for (const [k, v] of codes) if (now - v.created > CODE_TTL_MS || v.shop === shop) codes.delete(k);
+  const bytes = randomBytes(12);
+  const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join("");
+  codes.set(code, { shop, tokens, plan, created: now });
+  return `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}`;
+}
+
+export function takeCode(raw: string, shop: string): CodeItem | null {
+  const code = normCode(raw);
+  const item = codes.get(code);
+  if (!item || item.shop !== shop || Date.now() - item.created > CODE_TTL_MS) return null;
+  codes.delete(code);
+  return item;
+}
+
+export async function shopifyTokenExchange(shop: string, app: App, idToken: string): Promise<Tokens> {
+  return shopifyToken(shop, {
+    client_id: app.id,
+    client_secret: app.secret,
+    grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+    subject_token: idToken,
+    subject_token_type: "urn:ietf:params:oauth:token-type:id_token",
+    requested_token_type: "urn:shopify:params:oauth:token-type:offline-access-token",
+    expiring: "1",
+  });
+}
+
+// Plan the store pays for: "free", "basic" or "pro"; stores on their own custom app are "unlimited".
+// Read from the Admin API; plan names in Shopify App Pricing must start with Basic or Pro.
+export async function currentPlan(shop: string, accessToken: string): Promise<string> {
+  const app = appFor(shop);
+  if (app && isCustomApp(shop, app)) return "unlimited";
+  try {
+    const res = await fetch(`https://${shop}/admin/api/2026-10/graphql.json`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-shopify-access-token": accessToken },
+      body: JSON.stringify({ query: "{ currentAppInstallation { activeSubscriptions { name status } } }" }),
+    });
+    const data = (await res.json()) as {
+      data?: { currentAppInstallation?: { activeSubscriptions?: { name: string; status: string }[] } };
+    };
+    const subs = data.data?.currentAppInstallation?.activeSubscriptions || [];
+    const active = subs.find((s) => s.status === "ACTIVE");
+    const name = (active?.name || "").toLowerCase();
+    if (name.startsWith("pro")) return "pro";
+    if (name.startsWith("basic")) return "basic";
+  } catch (error) {
+    console.error("SyncDock plan lookup failed for", shop, error instanceof Error ? error.message : error);
+  }
+  return "free";
+}
+
+// Shopify App Pricing plan page; SYNCDOCK_APP_HANDLE is the app handle from the Partner Dashboard.
+export function pricingUrl(shop: string): string | null {
+  const handle = process.env.SYNCDOCK_APP_HANDLE?.trim();
+  if (!handle) return null;
+  return `https://admin.shopify.com/store/${shop.replace(/\.myshopify\.com$/, "")}/charges/${handle}/pricing_plans`;
+}
+
+// Webhook signature: base64 HMAC-SHA256 of the raw body with the app secret.
+export function verifyWebhook(raw: Buffer, hmacHeader: string): App | null {
+  const given = Buffer.from(hmacHeader || "", "base64");
+  for (const app of allApps()) {
+    const digest = createHmac("sha256", app.secret).update(raw).digest();
+    if (digest.length === given.length && timingSafeEqual(digest, given)) return app;
+  }
+  return null;
 }

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { appFor, htmlPage, normShop, putClaim, shopifyToken, takePending, verifyHmac, type Tokens } from "../../lib/syncdock";
+import { appFor, currentPlan, htmlPage, normShop, putClaim, shopifyToken, takePending, verifyHmac, type Tokens } from "../../lib/syncdock";
 
 export const prerender = false;
 
@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ url, redirect }) => {
     console.error("SyncDock token exchange failed for", shop, error instanceof Error ? error.message : error);
     return htmlPage("Shopify did not issue access", "<p>Try again in a minute. If it keeps failing, write to hello@danubeautomation.com.</p>", 502);
   }
+  tokens.plan = await currentPlan(shop, tokens.access_token);
   const claim = putClaim(shop, item.nonce, tokens);
   const back = new URL("/ba_channel/shopify/connected", item.odoo);
   back.searchParams.set("claim", claim);
