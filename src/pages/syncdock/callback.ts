@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { appFor, htmlPage, normShop, putClaim, takePending, verifyHmac } from "../../lib/syncdock";
+import { appFor, htmlPage, normShop, putClaim, shopifyToken, takePending, verifyHmac, type Tokens } from "../../lib/syncdock";
 
 export const prerender = false;
 
@@ -19,20 +19,15 @@ export const GET: APIRoute = async ({ url, redirect }) => {
   if (!shop || shop !== item.shop || !app || !verifyHmac(params, app.secret)) {
     return htmlPage("Connection not accepted", "<p>The answer from Shopify could not be verified. Start again from Odoo.</p>", 400);
   }
-  let payload: { access_token?: string; scope?: string } = {};
+  let tokens: Tokens;
   try {
-    const res = await fetch(`https://${shop}/admin/oauth/access_token`, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({ client_id: app.id, client_secret: app.secret, code }),
-    });
-    payload = await res.json();
-    if (!res.ok || !payload.access_token) throw new Error(`status ${res.status}`);
+    // expiring=1: apps created after 1 December 2026 must use expiring offline tokens (1 hour + refresh token).
+    tokens = await shopifyToken(shop, { client_id: app.id, client_secret: app.secret, code, expiring: "1" });
   } catch (error) {
     console.error("SyncDock token exchange failed for", shop, error instanceof Error ? error.message : error);
     return htmlPage("Shopify did not issue access", "<p>Try again in a minute. If it keeps failing, write to hello@danubeautomation.com.</p>", 502);
   }
-  const claim = putClaim(shop, item.nonce, payload.access_token, payload.scope || "");
+  const claim = putClaim(shop, item.nonce, tokens);
   const back = new URL("/ba_channel/shopify/connected", item.odoo);
   back.searchParams.set("claim", claim);
   if (item.channel) back.searchParams.set("channel", item.channel);

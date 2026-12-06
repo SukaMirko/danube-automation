@@ -16,5 +16,5 @@ export const POST: APIRoute = async ({ request }) => {
   }
   const item = takeClaim(String(body.claim || ""), String(body.nonce || ""));
   if (!item) return json({ error: "unknown_or_expired" }, 404);
-  return json({ shop: item.shop, access_token: item.token, scope: item.scope });
+  return json({ shop: item.shop, ...item.tokens });
 };

@@ -11,7 +11,14 @@ const TTL_MS = 15 * 60 * 1000;
 
 type App = { id: string; secret: string };
 type Pending = { shop: string; odoo: string; nonce: string; channel: string; created: number };
-type Claim = { shop: string; nonce: string; token: string; scope: string; created: number };
+export type Tokens = {
+  access_token: string;
+  scope?: string;
+  expires_in?: number;
+  refresh_token?: string;
+  refresh_token_expires_in?: number;
+};
+type Claim = { shop: string; nonce: string; tokens: Tokens; created: number };
 
 const pending = new Map<string, Pending>();
 const claims = new Map<string, Claim>();
@@ -80,11 +87,32 @@ export function verifyHmac(params: URLSearchParams, secret: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function putClaim(shop: string, nonce: string, accessToken: string, scope: string) {
+export function putClaim(shop: string, nonce: string, tokens: Tokens) {
   sweep();
   const code = token();
-  claims.set(code, { shop, nonce, token: accessToken, scope, created: Date.now() });
+  claims.set(code, { shop, nonce, tokens, created: Date.now() });
   return code;
+}
+
+// POST to Shopify's token endpoint as a form, the way Shopify documents it.
+export async function shopifyToken(shop: string, fields: Record<string, string>): Promise<Tokens> {
+  const res = await fetch(`https://${shop}/admin/oauth/access_token`, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+    body: new URLSearchParams(fields).toString(),
+  });
+  const text = await res.text();
+  let payload: Tokens & { error?: string; error_description?: string } = { access_token: "" };
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    /* Shopify answers some errors with HTML */
+  }
+  if (!res.ok || !payload.access_token) {
+    const reason = payload.error_description || payload.error || text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 200);
+    throw new Error(`Shopify ${res.status}: ${reason}`);
+  }
+  return payload;
 }
 
 export function takeClaim(code: string, nonce: string): Claim | null {
