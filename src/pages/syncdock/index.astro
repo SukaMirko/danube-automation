@@ -8,9 +8,9 @@ const odooAppsUrl = "https://apps.odoo.com/apps/modules/20.0/ba_channel_shopify"
 // Shopify App Store search; switch to the listing address once the app is approved.
 const shopifyAppUrl = "https://apps.shopify.com/search?q=syncdock";
 const plans = [
-  { name: "Free", price: "$0", per: "", text: "Up to 50 orders a month. All features." },
-  { name: "Basic", price: "$5", per: "/month", text: "Unlimited orders for one store." },
-  { name: "Pro", price: "$10", per: "/month", text: "Coming soon: unlimited orders, plus stock and shipping sync back to Shopify." },
+  { name: "Free", price: "$0", per: "", text: "Up to 50 new orders a month. All features, including stock and shipment sync." },
+  { name: "Basic", price: "$5", per: "/month", text: "Unlimited order import for one store." },
+  { name: "Pro", price: "$10", per: "/month", text: "Unlimited orders, plus stock levels and shipments with tracking sent back to Shopify." },
 ];
 const devDashboardUrl = "https://dev.shopify.com/dashboard";
 const scopes =
@@ -18,7 +18,7 @@ const scopes =
 
 const faq = [
   { q: "Does it work on the Shopify Basic plan?", a: "Yes. We run it on a Basic-plan store: orders arrive in Odoo with the customer's name, delivery address and email. Request protected customer data (name, email, phone, address) for your app in the Shopify Dev Dashboard. If Shopify ever withholds them, the order is still imported and flagged “customer data missing”, so nothing is lost." },
-  { q: "What does it cost?", a: "The Odoo module is free. The Shopify app is free up to 50 orders a month, $5 a month for unlimited orders, and a $10 Pro plan with stock and shipping sync is coming. Shopify bills it with your store subscription." },
+  { q: "What does it cost?", a: "The Odoo module is free. The Shopify app is free up to 50 orders a month, $5 a month for unlimited order import, or $10 a month (Pro) to also send stock levels and shipments with tracking back to Shopify. Shopify bills it with your store subscription." },
   { q: "Which Odoo versions?", a: "Odoo 20, Community and Enterprise. Versions 17 to 19 on request." },
   { q: "Can I connect more than one store?", a: "Yes. Every store is a separate sales channel in Odoo with its own pricelist, fiscal position and sales team. Products are matched by SKU, so one Odoo product serves all your stores." },
   { q: "Will it change anything in my Shopify store?", a: "Not while Test mode is on, which is the default. In test mode SyncDock only reads. Switch it off when you are happy with the imported orders." },
@@ -55,6 +55,8 @@ const faq = [
       <div class="include"><h3>Products by SKU</h3><p>One Odoo product for all channels. Missing products are created on request.</p></div>
       <div class="include"><h3>Basic plan ready</h3><p>Works on Shopify Basic. If customer data is ever withheld, the order still comes in and is flagged.</p></div>
       <div class="include"><h3>Totals checked</h3><p>Each order shows the Shopify total next to the Odoo total, so tax or discount set-up problems are visible at once.</p></div>
+      <div class="include"><h3>Shipments back to Shopify</h3><p>Validate the delivery in Odoo and the Shopify order is marked fulfilled with the carrier and tracking number. Shopify e-mails the customer.</p></div>
+      <div class="include"><h3>Stock levels</h3><p>Free quantity from your Odoo warehouse is sent to the Shopify location every 30 minutes, so you do not oversell.</p></div>
       <div class="include"><h3>Test mode</h3><p>Read-only by default. Nothing is written to Shopify until you switch it off.</p></div>
     </div>
   </section>

@@ -70,7 +70,7 @@ export const GET: APIRoute = async ({ url }) => {
   <p class="muted">Help: <a href="mailto:hello@danubeautomation.com">hello@danubeautomation.com</a> · <a href="/syncdock/privacy" target="_blank">Privacy</a> · <a href="/syncdock/terms" target="_blank">Terms</a> · <a href="/syncdock/security" target="_blank">Security</a></p>
 </main>
 <script>
-const PLANS = {free: "Free, up to 50 orders a month", basic: "Basic, unlimited orders", pro: "Pro", unlimited: "Unlimited (own app)"};
+const PLANS = {free: "Free, up to 50 orders a month", basic: "Basic, unlimited order import", pro: "Pro, orders, stock and shipments", unlimited: "Unlimited (own app)"};
 const $ = (id) => document.getElementById(id);
 async function load(retry) {
   $("status").hidden = false;
