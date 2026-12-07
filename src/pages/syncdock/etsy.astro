@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+
+<Base
+  title="SyncDock for Etsy – Setup Guide"
+  description="Connect your Etsy shop to Odoo with SyncDock: create your own Etsy seller app, paste its keys into Odoo and approve the connection."
+>
+  <section class="wrap section prose">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/syncdock">SyncDock</a> / <span>Etsy setup</span></nav>
+    <h1>Connect your Etsy shop to Odoo</h1>
+    <p>SyncDock talks to Etsy through an Etsy app that belongs to you. You create it once with your shop owner's account, paste its two keys into Odoo and approve the connection. About fifteen minutes, plus the time Etsy needs to activate the app.</p>
+    <p>Your orders and customer data go straight from Etsy to your own Odoo. Our server is not involved.</p>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>The SyncDock Etsy module installed in your Odoo (<code>ba_channel</code> and <code>ba_channel_etsy</code>). <a href="/contact">Ask us for it</a> while it is in early access.</li>
+      <li>Your Odoo opened over <b>https://</b>. Etsy does not send you back to a plain http address.</li>
+      <li>The Etsy account that owns the shop.</li>
+    </ul>
+
+    <h2>1. Start the sales channel in Odoo</h2>
+    <ol>
+      <li>Go to <i>Settings → Channels → Sales channels → New</i> and choose <b>Etsy</b> as the channel.</li>
+      <li>Save. On the <i>Connection</i> tab Odoo shows a <b>Callback URL</b>, for example <code>https://your-odoo.com/ba_channel/etsy/callback</code>. Copy it; you need it in the next step.</li>
+    </ol>
+    <p>If the Callback URL does not start with your real Odoo address, ask your administrator to set the <i>web.base.url</i> system parameter to it first.</p>
+
+    <h2>2. Create your Etsy app</h2>
+    <ol>
+      <li>Signed in as the shop owner, open <a href="https://www.etsy.com/developers/register">etsy.com/developers</a> and register a new app for your own shop (a seller app).</li>
+      <li><b>App name:</b> anything that describes your use, for example <i>“Your Shop Name Odoo Sync”</i>. Etsy does not allow the word “Etsy” in app names.</li>
+      <li><b>Description:</b> for example <i>“Imports my shop's orders into my own Odoo ERP, sends tracking numbers back and keeps listing stock in step with my warehouse.”</i></li>
+      <li><b>Callback URL:</b> in the app's settings, add the address you copied from Odoo. It has to match exactly, including https:// and the path.</li>
+      <li>Submit. When Etsy has activated the app, open <a href="https://www.etsy.com/developers/your-apps">Your apps</a> and copy the <b>Keystring</b> and the <b>Shared secret</b>.</li>
+    </ol>
+
+    <h2>3. Connect</h2>
+    <ol>
+      <li>Back in the Odoo channel, paste the <i>Keystring</i> and <i>Shared secret</i> and save.</li>
+      <li>Click <b>Connect with Etsy</b>. Etsy asks you to allow access to your shop, listings and orders; approve it. You return to Odoo and the channel shows your shop name.</li>
+      <li>Pick a pricelist in your shop's currency on the <i>Orders</i> tab.</li>
+      <li>Click <i>Test connection</i>, then <i>Import orders</i>. Check a few orders: delivery address, personalization, totals.</li>
+      <li>When everything looks right, tick <i>Import automatically</i> and switch <i>Test mode</i> off. Only then does SyncDock send stock levels and shipments back to Etsy.</li>
+    </ol>
+
+    <h2>Matching products</h2>
+    <p>Orders are matched to Odoo products by SKU. Give each listing variation the same SKU as the Odoo product. If your SKUs live in listing titles instead, set a <i>SKU pattern</i> on the channel (a regular expression, for example <code>\bLT\d{3}\b</code>) and SyncDock reads the SKU from the title.</p>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li>Etsy keeps the connection alive as long as SyncDock uses it at least once every 90 days. If it lapses, click <i>Reconnect</i>.</li>
+      <li>To stop, remove the app's access in your Etsy account or delete the app. Odoo can no longer read or write your shop after that.</li>
+      <li>Your keystring and shared secret are visible only to Odoo sales administrators.</li>
+    </ul>
+
+    <h2>Help</h2>
+    <p>Stuck? Write to <a href={`mailto:${site.email}`}>{site.email}</a> with the message from the channel's log. We reply within one working day. We can also do the whole setup with you on a call.</p>
+
+    <p class="muted">The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+  </section>
+</Base>
