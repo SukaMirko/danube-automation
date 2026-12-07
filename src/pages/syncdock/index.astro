@@ -113,6 +113,34 @@ const faq = [
     </div>
   </section>
 
+  <section class="band" id="etsy">
+    <div class="wrap section">
+      <div class="section-head">
+        <p class="kicker">Etsy · Odoo connector</p>
+        <h2>SyncDock for Etsy</h2>
+        <p class="section-lead">The same Odoo sales channels, for Etsy shops. Early access: write to us and we send you the module.</p>
+      </div>
+      <div class="include-grid">
+        <div class="include"><h3>Orders with personalization</h3><p>Etsy orders become Odoo sales orders. Personalization and variations go into the order line, so production sees exactly what to make.</p></div>
+        <div class="include"><h3>Right address</h3><p>The shipping address comes from the order; returning buyers are recognised by their Etsy account.</p></div>
+        <div class="include"><h3>Tracking back to Etsy</h3><p>Validate the delivery in Odoo and the Etsy order is marked shipped with the carrier and tracking number.</p></div>
+        <div class="include"><h3>Stock per variation</h3><p>Free quantity from your Odoo warehouse is sent to the matching listing variations. Titles, prices and photos are never touched.</p></div>
+        <div class="include"><h3>Coupons and totals</h3><p>Shop coupons are spread over the lines and shipping is its own line, so the Odoo total matches the Etsy total.</p></div>
+        <div class="include"><h3>Test mode</h3><p>Read-only by default. Nothing is written to Etsy until you switch it off.</p></div>
+      </div>
+      <h3 style="margin-top:2.5rem">Connect your Etsy shop</h3>
+      <ol class="steps">
+        <li><b>Etsy app keys</b><span>At <a href="https://www.etsy.com/developers/your-apps">etsy.com/developers/your-apps</a>, with the shop owner's account, create an app and copy its <i>Keystring</i> and <i>Shared secret</i>.</span></li>
+        <li><b>Sales channel in Odoo</b><span><i>Settings → Channels → Sales channels → New</i>. Channel: Etsy. Paste the keystring and shared secret, then add the <i>Callback URL</i> shown on the channel to your Etsy app.</span></li>
+        <li><b>Connect</b><span>Click <i>Connect with Etsy</i> and approve. Then <i>Test connection</i> and <i>Import orders</i>.</span></li>
+      </ol>
+      <div class="hero-actions" style="margin-top:1.5rem">
+        <a class="btn" href="/contact">Ask for SyncDock for Etsy</a>
+      </div>
+      <p class="note">The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+    </div>
+  </section>
+
   <Faq items={faq} />
 
   <section class="wrap section">
