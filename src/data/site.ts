@@ -7,7 +7,7 @@ export const site = {
   whatsapp: "https://wa.me/381607452220",
   linkedin: "https://www.linkedin.com/in/sukamirko",
   person: "Mirko Šuka",
-  city: "Novi Sad, Serbia",
+  city: "Sheridan, Wyoming, USA",
   legalName: "EverlastingCraftStudios LLC",
   legalCountry: "USA",
   legalAddress: "30 N Gould St Ste R, Sheridan, WY 82801, USA",
@@ -33,7 +33,7 @@ export const orgJsonLd = {
   description:
     "Odoo Community implementation, integrations, custom module development and AI agents for small and mid-sized companies.",
   legalName: site.legalName,
-  address: { "@type": "PostalAddress", addressLocality: "Novi Sad", addressCountry: "RS" },
+  address: { "@type": "PostalAddress", streetAddress: "30 N Gould St Ste R", addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" },
   areaServed: ["Europe", "United States", "United Kingdom"],
   knowsAbout: ["Odoo", "Odoo Community", "ERP implementation", "Odoo module development", "AI agents", "System integration"],
 };
