@@ -67,7 +67,7 @@ export const GET: APIRoute = async ({ url }) => {
     <h2>Plan</h2>
     <div id="plan">…</div>
   </section>
-  <p class="muted">Help: <a href="mailto:hello@danubeautomation.com">hello@danubeautomation.com</a> · <a href="/syncdock/privacy" target="_blank">Privacy</a> · <a href="/syncdock/terms" target="_blank">Terms</a></p>
+  <p class="muted">Help: <a href="mailto:hello@danubeautomation.com">hello@danubeautomation.com</a> · <a href="/syncdock/privacy" target="_blank">Privacy</a> · <a href="/syncdock/terms" target="_blank">Terms</a> · <a href="/syncdock/security" target="_blank">Security</a></p>
 </main>
 <script>
 const PLANS = {free: "Free, up to 50 orders a month", basic: "Basic, unlimited orders", pro: "Pro", unlimited: "Unlimited (own app)"};

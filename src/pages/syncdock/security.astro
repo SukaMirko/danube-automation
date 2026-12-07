@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+
+<Base title="SyncDock Security" description="How SyncDock protects store and customer data, and what we do if something goes wrong.">
+  <section class="wrap section prose">
+    <h1>SyncDock security and incident response</h1>
+    <p>SyncDock is provided by {site.legalName} under the brand Danube Automation. This page describes how we protect data and how we respond to a security incident. Security contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>What we hold</h2>
+    <p>Order and customer data go from Shopify directly to the merchant's own Odoo. Our server at danubeautomation.com keeps a Shopify access token in memory for at most 60 minutes while a store connects, and relays token renewals without storing them. It writes no customer data to disk and keeps no backups of it. Server logs (time, IP address, requested address, store domain) are kept for up to 30 days.</p>
+
+    <h2>How we protect it</h2>
+    <ul>
+      <li>All traffic uses HTTPS (TLS). Shopify webhooks and admin requests are verified with HMAC signatures and session tokens.</li>
+      <li>The Shopify app secret is kept only as an environment variable on our hosting provider (Railway, EU region), never in source code.</li>
+      <li>Access to hosting, source code and the Shopify Partner account is limited to the named maintainer and protected by strong passwords and two-factor authentication.</li>
+      <li>Development and testing use separate test stores and a separate Odoo database, never production data.</li>
+      <li>Access to the hosting environment is logged by the provider.</li>
+    </ul>
+
+    <h2>If something goes wrong</h2>
+    <ol>
+      <li><b>Contain.</b> Within hours of detecting a suspected incident we rotate the Shopify app secret and any affected credentials, which invalidates every token issued through our server, and take affected parts of the service offline if needed.</li>
+      <li><b>Assess.</b> We establish what happened, which stores could be affected and whether personal data was exposed.</li>
+      <li><b>Notify.</b> We inform affected merchants by email without undue delay and in any case within 72 hours of confirming that their data was affected, and notify Shopify and the relevant authorities where the law requires it.</li>
+      <li><b>Fix and review.</b> We fix the cause, ask merchants to reconnect SyncDock if their tokens were revoked, and record what we changed so it does not happen again.</li>
+    </ol>
+
+    <h2>Report a problem</h2>
+    <p>If you believe you have found a security problem in SyncDock, write to <a href={`mailto:${site.email}`}>{site.email}</a>. We reply within one working day.</p>
+    <p class="muted">Last updated: December 2026</p>
+  </section>
+</Base>
