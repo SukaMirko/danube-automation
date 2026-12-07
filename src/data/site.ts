@@ -10,6 +10,7 @@ export const site = {
   city: "Novi Sad, Serbia",
   legalName: "EverlastingCraftStudios LLC",
   legalCountry: "USA",
+  legalAddress: "30 N Gould St Ste R, Sheridan, WY 82801, USA",
 };
 
 export const nav = [
