@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ url, redirect }) => {
   if (!code || !item) {
     return htmlPage(
       "SyncDock is installed",
-      `<p>Now connect the store in Odoo: open <i>Sales → Configuration → Sales channels</i>, add a Shopify channel with your store's myshopify.com address and click <b>Connect with Shopify</b>.</p><p><a href="/syncdock#setup">Setup guide</a></p>`,
+      `<p>Now connect the store in Odoo: open <i>Settings → Channels → Sales channels</i>, add a Shopify channel with your store's myshopify.com address and click <b>Connect with Shopify</b>.</p><p><a href="/syncdock#setup">Setup guide</a></p>`,
     );
   }
   const app = shop ? appFor(shop) : null;

@@ -57,7 +57,7 @@ export const GET: APIRoute = async ({ url }) => {
     <h2>In Odoo</h2>
     <ol>
       <li>Install the <b>SyncDock – Shopify Connector</b> module from <a href="https://apps.odoo.com/apps/modules/20.0/ba_channel_shopify" target="_blank" rel="noopener">Odoo Apps</a>.</li>
-      <li>Open <i>Sales → Configuration → Sales channels</i> and create a channel of type <b>Shopify</b>.</li>
+      <li>Open <i>Settings → Channels → Sales channels</i> and create a channel of type <b>Shopify</b>.</li>
       <li>Enter <b>${shop}</b> as the store address, choose <b>Connection code</b>, paste the code and click <b>Connect</b>.</li>
       <li>Click <b>Test connection</b>, then <b>Import orders</b>. Test mode is on until you switch it off.</li>
     </ol>
