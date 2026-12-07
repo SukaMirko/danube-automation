@@ -1,0 +1,25 @@
+# SyncDock – Odoo Connector (public app, Biznis Automatika partner organization)
+client_id = "192fb776a378eaef4e1e137eab5a0307"
+name = "SyncDock – Odoo Connector"
+application_url = "https://danubeautomation.com/syncdock/app"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,read_products,read_inventory,write_inventory,read_locations,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders,read_shipping"
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = ["https://danubeautomation.com/syncdock/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "https://danubeautomation.com/api/syncdock/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://danubeautomation.com/api/syncdock/webhooks"
+
+[build]
