@@ -19,7 +19,7 @@ const scopes =
 const faq = [
   { q: "Does it work on the Shopify Basic plan?", a: "Yes. We run it on a Basic-plan store: orders arrive in Odoo with the customer's name, delivery address and email. Request protected customer data (name, email, phone, address) for your app in the Shopify Dev Dashboard. If Shopify ever withholds them, the order is still imported and flagged “customer data missing”, so nothing is lost." },
   { q: "What does it cost?", a: "The Odoo module is free. The Shopify app is free up to 50 orders a month, $5 a month for unlimited order import, or $10 a month (Pro) to also send stock levels and shipments with tracking back to Shopify. Shopify bills it with your store subscription." },
-  { q: "Which Odoo versions?", a: "Odoo 20, Community and Enterprise. Versions 17 to 19 on request." },
+  { q: "Which Odoo versions?", a: "Odoo 18, 19 and 20, Community and Enterprise, self-hosted or on Odoo.sh. Odoo Online does not allow third-party modules." },
   { q: "Can I connect more than one store?", a: "Yes. Every store is a separate sales channel in Odoo with its own pricelist, fiscal position and sales team. Products are matched by SKU, so one Odoo product serves all your stores." },
   { q: "Will it change anything in my Shopify store?", a: "Not while Test mode is on, which is the default. In test mode SyncDock only reads. Switch it off when you are happy with the imported orders." },
   { q: "Where is the access to my store kept?", a: "In your own Odoo. Our server passes the access token from Shopify to your Odoo once, over a direct server-to-server call, and does not keep it. You can remove SyncDock from your store at any time in Shopify, which revokes the access." },
@@ -75,6 +75,8 @@ const faq = [
         <li><b>Copy your connection code</b><span>SyncDock opens in your Shopify admin and shows a code like <code>7KQM-3HXP-T9AV</code>. It works once and is valid for 60 minutes; <i>New code</i> makes another.</span></li>
       </ol>
 
+      <p class="note">Can't find SyncDock in the Shopify App Store yet? <a href="/syncdock/shopify-own-app">Connect with your own Shopify app</a> instead: same features, no plan.</p>
+
       <h3 style="margin-top:2.5rem">2. Install the module in Odoo</h3>
       <ol class="steps">
         <li><b>Download it, free</b><span><a href={odooAppsUrl}>Open SyncDock on Odoo Apps</a> and download the module. Copy both folders (<code>ba_channel</code> and <code>ba_channel_shopify</code>) to your addons path, update the apps list and install “SyncDock - Shopify Connector”. On Odoo.sh, add them to your repository.</span></li>
@@ -96,6 +98,7 @@ const faq = [
           <li><b>Protected customer data</b><span>Request <i>Name, Email, Phone, Address</i>. Release, install on your store.</span></li>
           <li><b>In Odoo</b><span>Authentication <i>Own Dev Dashboard app</i>, paste the Client ID and Secret. An older admin-created app works too: choose <i>Access token</i>.</span></li>
         </ol>
+        <p><a class="btn btn-ghost" href="/syncdock/shopify-own-app">Step-by-step guide</a></p>
       </details>
     </div>
   </section>
