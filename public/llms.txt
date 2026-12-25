@@ -10,9 +10,12 @@
 - [White-label development for Odoo partners](https://danubeautomation.com/for-odoo-partners)
 
 ## Products
+- [Machine Shop Kit](https://danubeautomation.com/machine-shop.md): ERP for small machine shops on Odoo Community 19. Part estimates, quotations, jobs, phone time tracking and actual job cost. Installs with Docker, by hand or with Claude Code. Free for 14 days without registration, then 100 USD once per company. [Product page](https://danubeautomation.com/machine-shop)
+- [SyncDock](https://danubeautomation.com/syncdock): Shopify to Odoo connector for orders, stock and shipments.
 - [MCP Devices](https://mcpdevices.com): local agent that connects printers, scanners and scales to Odoo and AI agents over MCP and REST.
 
 ## Guides
+- [ERP for a small machine shop: options and costs](https://danubeautomation.com/guides/machine-shop-erp-small-shop)
 - [Odoo Community vs Enterprise](https://danubeautomation.com/guides/odoo-community-vs-enterprise)
 - [Label printers and scales in Odoo Community without an IoT Box](https://danubeautomation.com/guides/connect-label-printer-scale-odoo-community)
 - [WhatsApp orders to Odoo sales orders with an AI agent](https://danubeautomation.com/guides/whatsapp-orders-to-odoo-sales-orders)

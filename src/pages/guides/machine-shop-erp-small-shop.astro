@@ -1,0 +1,44 @@
+---
+import Article from "../../layouts/Article.astro";
+import { guides } from "../../data/guides";
+const g = guides.find((x) => x.slug === "machine-shop-erp-small-shop")!;
+---
+<Article title={g.title} metaTitle="Machine Shop ERP for Small Shops (2026): Options and Costs" description={g.description} slug={g.slug} date="2026-12-25">
+  <p>Most small machine shops quote from a spreadsheet and learn whether a job made money at the end of the year. A shop system should answer two questions sooner: what should this part cost, and what did it cost?</p>
+  <p><i>We sell one of the options below, the Machine Shop Kit. We say where the others fit better.</i></p>
+
+  <h2>The four usual options</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Cost</th><th>Suits</th></tr></thead>
+    <tbody>
+      <tr><td>Spreadsheet</td><td>Your time</td><td>One or two people, few open jobs</td></tr>
+      <tr><td>Dedicated shop software (JobBOSS², ProShop and others)</td><td>Often quoted on request. One review site estimates $100 to $200 per user a month for JobBOSS², plus set-up</td><td>Shops that need deep scheduling, quality records or aerospace paperwork</td></tr>
+      <tr><td>Odoo Enterprise</td><td>Per user, per month; see Odoo's pricing page</td><td>Shops that want accounting and support from one vendor. Odoo offers a Metal Fabricator package for it</td></tr>
+      <tr><td>Odoo Community with a shop module</td><td>No license fee for Odoo; the module, a computer or server, and set-up</td><td>Shops that want their data on their own computer and no price per user</td></tr>
+    </tbody>
+  </table>
+  <p>Prices change, so check them with each vendor. <a href="https://softwareconnect.com/job-shop/factory-edge" rel="noopener nofollow">Source of the JobBOSS² estimate</a>.</p>
+
+  <h2>Get the hourly rate right first</h2>
+  <p>No system fixes a wrong hourly rate. For each machine, add up a year of machine cost, the operator's full wage cost, and its share of rent, power and tooling. Divide by the hours it really cuts or is being set up, not the hours the shop is open.</p>
+  <p>Example: a mill costs $18,000 a year, the operator $62,000, and the overhead share is $25,000. That is $105,000. At 1,400 worked hours the rate is $75. If you assume 2,000 hours, you get $52.50, and every quote is 30% too low.</p>
+
+  <h2>What to look for</h2>
+  <ul>
+    <li><b>Setup and run time kept apart.</b> Setup is paid once per batch. Without this, small quantities are priced too low and large ones too high.</li>
+    <li><b>Time recorded at the machine.</b> If it takes more than a few seconds, people fill it in on Friday from memory.</li>
+    <li><b>Actual against planned, per job.</b> This is how the next quote gets better.</li>
+    <li><b>A way out.</b> Ask how you export your data and what happens if you stop paying.</li>
+  </ul>
+
+  <h2>Where AI helps, and where it does not</h2>
+  <p>An AI assistant can read a drawing, list the operations, calculate the blank weight and prepare a draft estimate. It can also install and set up the software if it is allowed to run commands. It does not know your fixtures, your tools or how your lathe behaves in stainless, and it does not simulate cutting. Treat its times as a first guess, correct them, and let a person send the quotation.</p>
+
+  <h2>A cheap way to start</h2>
+  <ol>
+    <li>Work out the rate for your two busiest machines.</li>
+    <li>Take five finished jobs and estimate them again with those rates.</li>
+    <li>Compare with what you charged. If two of the five lost money, you know what to fix first.</li>
+  </ol>
+  <p>You can do this in a spreadsheet. If you would rather try it in a system, the <a href="/machine-shop">Machine Shop Kit</a> for Odoo Community is free for 14 days and then costs $100 once.</p>
+</Article>

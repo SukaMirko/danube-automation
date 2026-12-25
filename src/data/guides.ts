@@ -14,4 +14,9 @@ export const guides = [
     title: "Turning WhatsApp orders into Odoo sales orders with an AI agent",
     description: "How an AI agent reads WhatsApp and email orders, matches customers and products in Odoo, and leaves a draft sales order for a person to approve.",
   },
+  {
+    slug: "machine-shop-erp-small-shop",
+    title: "ERP for a small machine shop: options, costs and where to start",
+    description: "Spreadsheet, dedicated shop software, Odoo Enterprise or Odoo Community: what each costs, who it suits, and how to work out the hourly rate every quote depends on.",
+  },
 ];

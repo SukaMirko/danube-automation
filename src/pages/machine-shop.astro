@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../data/site";
+import { kit, kitFaq } from "../data/machineShop";
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: kit.name,
+    url: kit.page,
+    description: "ERP for small machine shops on Odoo Community: part estimates, quotations, jobs, time tracking from a phone and actual job cost. Installs with Docker, with skills and an MCP connection for Claude.",
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Machine shop ERP",
+    operatingSystem: "Windows, macOS, Linux (Docker)",
+    softwareVersion: kit.version,
+    datePublished: kit.released,
+    downloadUrl: kit.download,
+    screenshot: `${site.url}/machine-shop/job-cost.webp`,
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    offers: [
+      { "@type": "Offer", name: "14-day free trial", price: "0", priceCurrency: "USD", url: kit.page },
+      { "@type": "Offer", name: "License for one company", price: String(kit.price), priceCurrency: "USD", url: `${kit.page}#buy` },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: kitFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+
+<Base
+  title="Machine Shop ERP for Odoo Community, Installed by Claude"
+  description="Estimate parts, quote, run jobs and see the real cost of each one. Machine shop kit for Odoo Community, $100 once per company, 14 days free. Claude can install it."
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Machine Shop Kit</span></nav>
+      <p class="kicker">Early access · Odoo Community 19</p>
+      <h1>Know which jobs made money</h1>
+      <p class="lead">Estimate a part, turn it into a quotation, run the job, and compare what it really cost with what you planned. Runs on your own computer. Claude can install it and prepare your estimates.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/api/machine-shop/download?from=hero">Download, free for {kit.trialDays} days</a>
+        <a class="btn btn-ghost" href="#install">How to install</a>
+      </div>
+      <p class="hero-meta">No card · Then ${kit.price} once per company · Any number of users</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Planned against actual, on one screen</h2>
+      <p class="section-lead">This sample shaft was priced at $896.80. Turning took 100 minutes longer than planned, so the profit fell from $207 to $89.</p>
+    </div>
+    <img src="/machine-shop/job-cost.webp" width="1920" height="1560" alt="Estimate for a drive shaft with operations, estimated cost, and actual cost 117.66 dollars higher than planned" style="border:1px solid var(--line);border-radius:var(--radius);height:auto" />
+  </section>
+
+  <section class="band">
+    <div class="wrap section split">
+      <div>
+        <h2>From drawing to finished job</h2>
+        <ol class="steps">
+          <li><b>Estimate</b><span>Material with scrap, setup and run time per machine, outside processing, and prices for several quantities.</span></li>
+          <li><b>Quote</b><span>One click makes a quotation in Odoo.</span></li>
+          <li><b>Run the job</b><span>The confirmed order becomes a job with a printed traveller. Workers scan its QR code and press Start, Pause or Finish on a phone.</span></li>
+          <li><b>See the result</b><span>Recorded time, used material and supplier invoices against the estimate, from the worst job to the best.</span></li>
+        </ol>
+      </div>
+      <img src="/machine-shop/shop-floor-phone.webp" width="780" height="1220" loading="lazy" alt="Job page on a phone with Start, Pause and Finish buttons for each operation" style="max-width:21rem;width:100%;height:auto;justify-self:center;border:1px solid var(--line-strong);border-radius:24px" />
+    </div>
+  </section>
+
+  <section class="wrap section" id="install">
+    <div class="section-head">
+      <h2>Install it with Claude</h2>
+      <p class="section-lead">You need a computer with <a href="https://docs.docker.com/get-started/get-docker/" rel="noopener">Docker</a>, 4 GB of memory, and <a href="https://code.claude.com/docs/en/overview" rel="noopener">Claude Code</a>. A normal chat window cannot run commands on your computer.</p>
+      <p class="muted">Tested on Linux. Docker Desktop on Windows and Mac should work, but we have not tested it yet.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Unpack the kit and start Claude in its folder</b><span>Then write: <i>Install the machine shop system for me.</i></span></li>
+      <li><b>Answer a few questions</b><span>Shop name, country, your email, and whether you want sample data. Claude starts the system and makes the first backup.</span></li>
+      <li><b>Set up your shop</b><span>Restart Claude and write: <i>Set up my machines.</i> It helps you work out hourly rates and enters machines and materials.</span></li>
+      <li><b>Quote a real part</b><span>Give it a drawing. Claude suggests operations and times, you correct them, and it saves a draft. It estimates times from similar work, not from a CAM simulation.</span></li>
+    </ol>
+    <p class="note">No Claude? The README explains the same installation by hand in three steps.</p>
+  </section>
+
+  <section class="band" id="buy">
+    <div class="wrap section">
+      <div class="section-head">
+        <h2>Try first, pay later</h2>
+      </div>
+      <div class="include-grid">
+        <div class="include"><h3>Trial</h3><p><b style="font-size:1.6rem;color:#111827">$0</b> for {kit.trialDays} days</p><p>Every feature. The days start when you install.</p><p style="margin-top:1rem"><a href="/api/machine-shop/download?from=pricing">Download the kit</a></p></div>
+        <div class="include"><h3>License</h3><p><b style="font-size:1.6rem;color:#111827">${kit.price}</b> once</p><p>One company, any number of users, 12 months of updates. We send an invoice, then your key.</p><p style="margin-top:1rem"><a href={`mailto:${site.email}?subject=Machine%20Shop%20Kit%20license&body=Company%20name%20and%20address%3A%0A`}>Ask for an invoice</a></p></div>
+        <div class="include"><h3>Hosted by us</h3><p><b style="font-size:1.6rem;color:#111827">from ${kit.hostedPrice}</b> a month</p><p>Plus the license. We run the server, backups and updates. Early access, set up by hand.</p><p style="margin-top:1rem"><a href="#contact">Ask for a server</a></p></div>
+      </div>
+      <p class="note">When the trial ends, nothing is deleted or locked. Your data, quotations and jobs keep working, and only new estimates need a key.</p>
+    </div>
+  </section>
+
+  <Faq items={kitFaq} />
+
+  <ContactForm title="Missing something your shop needs?" intro="Tell us how you quote and track jobs today. Importing your data, label printers, scales and custom changes are priced separately, before we start." />
+</Base>
