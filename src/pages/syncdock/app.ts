@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { appForLaunch, htmlPage, normShop } from "../../lib/syncdock";
+import { appForLaunch, htmlPage, normOdoo, normShop } from "../../lib/syncdock";
 
 export const prerender = false;
 
@@ -16,6 +16,15 @@ export const GET: APIRoute = async ({ url }) => {
       400,
     );
   }
+  // Shown only while SYNCDOCK_DEMO_URL is set (App Store review); remove the variable afterwards.
+  const demo = normOdoo(process.env.SYNCDOCK_DEMO_URL || null);
+  const demoCard = demo
+    ? `<section class="card">
+    <h2>Reviewing SyncDock? Use our demo Odoo</h2>
+    <p style="margin:0">The module is already installed there, so there is nothing to download. Log in with the test account from the testing instructions, then follow steps 2 to 4 below.</p>
+    <div class="row"><a class="btn" href="${demo}" target="_blank" rel="noopener">Open demo Odoo</a></div>
+  </section>`
+    : "";
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -38,12 +47,15 @@ export const GET: APIRoute = async ({ url }) => {
   ol{padding-left:1.2rem;margin:.4rem 0 0}li{margin:.3rem 0}
   .muted{font-size:.88rem}.err{color:#b42318}
   .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+  .note{margin:0 0 1rem;background:#eef4ff;color:#1e3a5f;border-radius:12px;padding:.8rem 1.1rem}
   .plan{display:inline-block;background:#ecfdf3;color:#067647;border-radius:999px;padding:.1rem .6rem;font-weight:600;font-size:.85rem}
 </style>
 </head>
 <body>
 <main>
   <div class="head"><img src="/syncdock-icon.png" alt="" width="44" height="44" style="border-radius:10px"><div><h1>SyncDock</h1><div class="muted">Shopify orders in Odoo</div></div></div>
+  <p class="note"><b>Everything runs in your browser.</b> SyncDock works here in Shopify, and Odoo is a web application. No desktop app is needed.</p>
+  ${demoCard}
   <section class="card">
     <h2>Connect your Odoo</h2>
     <div id="status">Preparing your connection code…</div>
@@ -54,11 +66,11 @@ export const GET: APIRoute = async ({ url }) => {
     </div>
   </section>
   <section class="card">
-    <h2>In Odoo</h2>
+    <h2>In Odoo, in your browser</h2>
     <ol>
-      <li>Install the <b>SyncDock – Shopify Connector</b> module from <a href="https://apps.odoo.com/apps/modules/20.0/ba_channel_shopify" target="_blank" rel="noopener">Odoo Apps</a>.</li>
+      <li>Log in to your Odoo. The free SyncDock add-on must be active there; your Odoo administrator adds it to the Odoo server once. <a href="https://danubeautomation.com/syncdock#odoo-module" target="_blank" rel="noopener">How to add it</a></li>
       <li>Open <i>Settings → Channels → Sales channels</i> and create a channel of type <b>Shopify</b>.</li>
-      <li>Enter <b>${shop}</b> as the store address, choose <b>Connection code</b>, paste the code and click <b>Connect</b>.</li>
+      <li>Enter <b>${shop}</b> as the store address, choose <b>SyncDock app (connection code)</b>, paste the code and click <b>Connect with code</b>.</li>
       <li>Click <b>Test connection</b>, then <b>Import orders</b>. Test mode is on until you switch it off.</li>
     </ol>
     <p class="muted">Step-by-step guide: <a href="https://danubeautomation.com/syncdock#setup" target="_blank" rel="noopener">danubeautomation.com/syncdock</a></p>

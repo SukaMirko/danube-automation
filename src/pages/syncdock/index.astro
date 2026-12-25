@@ -20,6 +20,7 @@ const faq = [
   { q: "Does it work on the Shopify Basic plan?", a: "Yes. We run it on a Basic-plan store: orders arrive in Odoo with the customer's name, delivery address and email. Request protected customer data (name, email, phone, address) for your app in the Shopify Dev Dashboard. If Shopify ever withholds them, the order is still imported and flagged “customer data missing”, so nothing is lost." },
   { q: "What does it cost?", a: "The Odoo module is free. The Shopify app is free up to 50 orders a month, $5 a month for unlimited order import, or $10 a month (Pro) to also send stock levels and shipments with tracking back to Shopify. Shopify bills it with your store subscription." },
   { q: "Which Odoo versions?", a: "Odoo 18, 19 and 20, Community and Enterprise, self-hosted or on Odoo.sh. Odoo Online does not allow third-party modules." },
+  { q: "Do I need a desktop app?", a: "No. You use SyncDock in the Shopify admin and Odoo in your browser. The SyncDock module is an add-on on your Odoo server, not a program on your computer." },
   { q: "Can I connect more than one store?", a: "Yes. Every store is a separate sales channel in Odoo with its own pricelist, fiscal position and sales team. Products are matched by SKU, so one Odoo product serves all your stores." },
   { q: "Will it change anything in my Shopify store?", a: "Not while Test mode is on, which is the default. In test mode SyncDock only reads. Switch it off when you are happy with the imported orders." },
   { q: "Where is the access to my store kept?", a: "In your own Odoo. Our server passes the access token from Shopify to your Odoo once, over a direct server-to-server call, and does not keep it. You can remove SyncDock from your store at any time in Shopify, which revokes the access." },
@@ -77,14 +78,15 @@ const faq = [
 
       <p class="note">Can't find SyncDock in the Shopify App Store yet? <a href="/syncdock/shopify-own-app">Connect with your own Shopify app</a> instead: same features, no plan.</p>
 
-      <h3 style="margin-top:2.5rem">2. Install the module in Odoo</h3>
+      <h3 style="margin-top:2.5rem" id="odoo-module">2. Add the module to your Odoo server</h3>
+      <p>Odoo is a web application, so nothing is installed on your computer. The module is a server add-on that your Odoo administrator or hosting partner adds once.</p>
       <ol class="steps">
-        <li><b>Download it, free</b><span><a href={odooAppsUrl}>Open SyncDock on Odoo Apps</a> and download the module. Copy both folders (<code>ba_channel</code> and <code>ba_channel_shopify</code>) to your addons path, update the apps list and install “SyncDock - Shopify Connector”. On Odoo.sh, add them to your repository.</span></li>
+        <li><b>Get the add-on, free</b><span><a href={odooAppsUrl}>Open SyncDock on Odoo Apps</a> and get the module. Copy both folders (<code>ba_channel</code> and <code>ba_channel_shopify</code>) to the addons path on the Odoo server, update the apps list and install “SyncDock - Shopify Connector”. On Odoo.sh, add them to your repository.</span></li>
       </ol>
 
       <h3 style="margin-top:2.5rem">3. Connect</h3>
       <ol class="steps">
-        <li><b>Add a sales channel</b><span>Odoo: <i>Settings → Channels → Sales channels → New</i>. Channel: Shopify. Store domain: <code>your-store.myshopify.com</code> (not your custom domain). Authentication: <i>Connection code</i>. Paste the code and click <i>Connect</i>.</span></li>
+        <li><b>Add a sales channel</b><span>Odoo: <i>Settings → Channels → Sales channels → New</i>. Channel: Shopify. Store domain: <code>your-store.myshopify.com</code> (not your custom domain). Authentication: <i>SyncDock app (connection code)</i>. Paste the code and click <i>Connect with code</i>.</span></li>
         <li><b>Choose the pricelist</b><span>On the <i>Orders</i> tab pick a pricelist in your store's currency, and a fiscal position if you sell without VAT (for example, exports).</span></li>
         <li><b>Test and import</b><span>Click <i>Test connection</i>, then <i>Import orders</i>. Orders from the last 7 days come in first. Check them, then tick <i>Import automatically</i> and, when you are ready, switch <i>Test mode</i> off.</span></li>
       </ol>
